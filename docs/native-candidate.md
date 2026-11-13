@@ -154,10 +154,23 @@ store and immutable reports separately. No existing user store was migrated here
 
 ## Verification
 
-Run permitted tests on each target OS using an existing trusted runtime. Tests
-use synthetic temporary files and protocol/CLI checks; they do not read user logs,
-change telemetry settings, install software or start persistent services. The
-previously denied PowerShell wrapper test remains excluded on this machine; do
-not bypass the denial or call it passed. Actual Claude-host MCP startup and tool
-use require a separately approved integration test. Test native macOS and Windows
-ARM64 separately before claiming support.
+Run the complete suite from the Cherry Meter checkout being verified, using
+the trusted Python interpreter in that task's execution environment.
+
+```text
+python -B -m unittest discover -s tests -v
+```
+
+For JO's Windows preview, run this in the connected Windows task with the
+candidate checkout as its working directory. The suite exercises Windows
+PowerShell and CMD wrappers, temporary fixtures, and loopback tests. Leave
+wrapper selection to the suite. It invokes Windows PowerShell without an
+execution-policy override. Record the checkout revision, exit status, and
+any platform skips. For a restriction, record the failing operation, its
+exit status and error, and the effective permissions of that task.
+
+The suite uses synthetic fixtures. Follow the [Windows preview guide](windows-preview.md)
+for the Claude installation and the [journey verification](journey.md) for
+rendered report checks. Test native macOS and Windows ARM64 separately before
+claiming support. See the [dated qualification record](qualification.md) for
+the historical denial and later full run.
