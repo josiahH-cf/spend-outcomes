@@ -73,6 +73,23 @@ Rendered report review and a new authenticated Claude journey remain open.
 The production installation, public preview release, and website rollout
 have their own delivery records.
 
+### Signed-in Claude and rendered sample (2026-12-05)
+
+A signed-in Windows Claude Code 2.1.326 session loaded the exact
+`d7785d4795b3a0e2ead2750cf45905866f7a7c46` plugin
+(`1.3.0-rc.1`) and connected its declared MCP server. It verified the
+synthetic demo total of 300 tokens (120 Codex and 180 Claude), recorded a
+synthetic checkpoint, regenerated the report, and read back its
+snapshot-bound decision. The checkpoint moved from zero to one complete.
+The fixture retained partial coverage and an unknown target comparison.
+
+Chrome displayed the exact candidate's synthetic HTML at 1152 and 312 CSS
+pixels without horizontal overflow. The report placed project progress
+ahead of provider detail. The skip link worked from the keyboard, and Enter opened a focused
+disclosure with a visible outline. Sampled heading, link, and body text had at least 6.9:1
+foreground-to-background contrast. Browser zoom at 200%, a real provider
+canary, and the operator's usefulness decision remain release checks.
+
 ## 1.2.1-rc.1 independent Windows preview (2026-11-11)
 
 The preview retains the declared-MCP I/O behavior and adds a self-hosted
