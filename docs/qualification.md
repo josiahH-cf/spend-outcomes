@@ -6,7 +6,9 @@ Separately authorized native Codex and Claude live sessions are recorded below,
 with their exact scope and reconciliation. No earlier private session contents
 were read for these controlled tests.
 
-## 1.3.0-rc.1 journey candidate (2026-11-13, delivery held)
+## 1.3.0-rc.1 journey candidate (2026-11-13)
+
+### Initial verification
 
 The five revision-1 [journey specs](journey.md) were authored before implementation
 at `a7e086b`. Application checkpoint `f075581` adds the actual device renderer,
@@ -47,6 +49,46 @@ Windows, native Mac/ARM and full client/IDE coverage also remain unverified.
 Release publication, JO production update and the dependent website rollout are
 held while the required regression/browser gates remain unresolved. No stable,
 Directory or human-value claim follows from this candidate.
+
+### Follow-up verification on JO (2026-11-13)
+
+The complete native Windows suite ran on
+`d7785d4795b3a0e2ead2750cf45905866f7a7c46` at 15:30 UTC with
+`python -B -m unittest discover -s tests -v`. Of 160 tests, 159 passed and
+the symlink test skipped because this Windows context lacked symlink
+privilege. The PowerShell wrapper test passed in this run with the standard
+`powershell.exe -NoProfile -File` invocation and no policy override. All 23
+MCP tests passed as part of the suite. The log SHA-256 was
+`66a1e9f44cb1fe03f4d3e6bf229b9edd493902f1a2d5c0773c33369df184aac6`.
+
+The later isolated Claude lifecycle check used the actual installed 1.2.0
+payload as its baseline and this exact 1.3.0-rc.1 candidate. It verified the
+upgrade, rollback to 1.2.0, and re-upgrade, including source file hashes and
+the configured Python interpreter. Synthetic config, history, reports, and
+the decision record survived the transitions. The candidate's installed
+manifest exposed eight tools over direct stdio. The check used a separate
+unauthenticated profile and verified that 97 production files stayed intact.
+
+Rendered report review and a new authenticated Claude journey remain open.
+The production installation, public preview release, and website rollout
+have their own delivery records.
+
+### Signed-in Claude and rendered sample (2026-12-05)
+
+A signed-in Windows Claude Code 2.1.326 session loaded the exact
+`d7785d4795b3a0e2ead2750cf45905866f7a7c46` plugin
+(`1.3.0-rc.1`) and connected its declared MCP server. It verified the
+synthetic demo total of 300 tokens (120 Codex and 180 Claude), recorded a
+synthetic checkpoint, regenerated the report, and read back its
+snapshot-bound decision. The checkpoint moved from zero to one complete.
+The fixture retained partial coverage and an unknown target comparison.
+
+Chrome displayed the exact candidate's synthetic HTML at 1152 and 312 CSS
+pixels without horizontal overflow. The report placed project progress
+ahead of provider detail. The skip link worked from the keyboard, and Enter opened a focused
+disclosure with a visible outline. Sampled heading, link, and body text had at least 6.9:1
+foreground-to-background contrast. Browser zoom at 200%, a real provider
+canary, and the operator's usefulness decision remain release checks.
 
 ## 1.2.1-rc.1 independent Windows preview (2026-11-11)
 
